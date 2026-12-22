@@ -1,0 +1,26 @@
+groups:
+  - name: chaiops
+    rules:
+      - alert: ChaiOpsUnreachable
+        expr: up{job="chaiops"} == 0
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Cannot scrape ChaiOps. Check container, port and network."
+
+      - alert: ChaiOpsNotReady
+        expr: chaiops_ready{job="chaiops"} == 0
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: "The price config is missing or invalid. Inspect it before restarting."
+
+      - alert: ChaiOpsPriceDrift
+        expr: chaiops_price_inr{job="chaiops"} != 25
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: "The unit price differs from INR 25. Verify the approved change."

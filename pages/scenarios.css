@@ -1,0 +1,30 @@
+.examples, .examples nav, .demo-copy {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.examples {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 10px 15px;
+  margin-bottom: 15px;
+  background: #181e32;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+}
+.demo-copy strong { color: var(--gold); }
+.demo-copy span { color: var(--muted); font-size: 13px; }
+.examples nav { gap: 5px; }
+.examples nav a { padding: 9px 13px; border-radius: 9px; font-size: 14px; }
+.examples a[aria-current="true"] { background: var(--gold); color: #211f35; }
+@media (max-width: 900px) {
+  .demo-copy { align-items: flex-start; flex-direction: column; gap: 3px; }
+}
+@media (max-width: 760px) {
+  .examples { padding: 12px; }
+  .examples nav { width: 100%; justify-content: space-between; gap: 2px; }
+  .examples nav a { padding: 8px; font-size: 13px; }
+}
+@media (max-width: 360px) {
+  .examples nav a { padding: 7px 5px; font-size: 12px; }
+}

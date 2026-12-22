@@ -1,0 +1,24 @@
+rule_files:
+  - alerts.yml
+evaluation_interval: 5s
+tests:
+  - interval: 5s
+    input_series:
+      - series: 'chaiops_price_inr{job="chaiops",instance="lab"}'
+        values: '25 250 250 250 250 25'
+    alert_rule_test:
+      - eval_time: 15s
+        alertname: ChaiOpsPriceDrift
+        exp_alerts: []
+      - eval_time: 20s
+        alertname: ChaiOpsPriceDrift
+        exp_alerts:
+          - exp_labels:
+              job: chaiops
+              instance: lab
+              severity: warning
+            exp_annotations:
+              summary: "The unit price differs from INR 25. Verify the approved change."
+      - eval_time: 25s
+        alertname: ChaiOpsPriceDrift
+        exp_alerts: []

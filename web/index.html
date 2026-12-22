@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1120">
+  <title>ChaiOps | Night Café release gate</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <!-- examples script -->
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <header class="wrap bar">
+    <div class="brand">
+      <svg viewBox="0 0 44 44" aria-hidden="true" width="42" height="42">
+        <rect width="44" height="44" rx="13" fill="#ffce88"/>
+        <g stroke="#342435" stroke-width="2.35" stroke-linecap="round" fill="none">
+          <path d="M11 18h17v4a8.5 8.5 0 0 1-17 0zm17 0h2a4 4 0 0 1-2 8M11 34h18"/>
+          <path d="M17 14c-4-3 3-4 0-7m6 7c-4-3 3-4 0-7"/>
+        </g>
+        <path d="M33 6l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z" fill="#653333"/>
+      </svg>
+      ChaiOps <span>Night Café</span>
+    </div>
+    <a href="/metrics" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6m6 6V5m6 13V9m6 9V3"/></svg>
+      Raw metrics <span>↗</span>
+    </a>
+  </header>
+
+  <main class="wrap">
+    <!-- scenario bar -->
+    <section id="result" class="hero" aria-live="polite">
+      <img class="street" src="night-cafe.svg" alt="">
+      <div class="decision">
+        <div class="eyebrow"><b id="verdict">Checking</b> Pricing API <span>/</span> Release gate</div>
+        <h1 id="title">Checking service…</h1>
+        <p id="reason">Waiting for the café to respond.</p>
+        <div class="controls">
+          <button id="refresh" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v6h-6M20 11a8 8 0 1 0-2 7"/></svg>
+            Run check
+          </button>
+          <span>Auto-check every 5s</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card service">
+        <h2>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>
+          Service checks <span id="score">—</span>
+        </h2>
+        <div class="check" id="live">
+          <i>1</i><div>Is it running?<code>GET /live</code></div><b>…</b>
+        </div>
+        <div class="check" id="ready">
+          <i>2</i><div>Can it serve traffic?<code>GET /ready</code></div><b>…</b>
+        </div>
+        <div class="check" id="quote">
+          <i>3</i><div>Is the bill correct?<code>GET /quote?cups=2</code></div><b>…</b>
+        </div>
+      </section>
+
+      <section class="card evidence">
+        <h2>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H6v6l-3 3 3 3v6h2M16 3h2v6l3 3-3 3v6h-2"/></svg>
+          Quote response <span>JSON</span>
+        </h2>
+        <pre id="payload">Waiting…</pre>
+        <div class="bar request">Request ID <code id="request">—</code></div>
+      </section>
+
+      <section class="receipt" aria-label="Test order receipt">
+        <h2>Night Café</h2>
+        <small>Test receipt</small>
+        <div class="bar item">Masala chai <span>2 cups</span></div>
+        <div class="bar price">Expected <strong>₹50</strong></div>
+        <div class="bar amount">Received <strong id="actual">—</strong></div>
+        <footer class="bar">
+          <span class="barcode" aria-hidden="true"></span>
+          <b id="stamp">Pending</b>
+        </footer>
+      </section>
+    </div>
+
+    <section class="card history">
+      <div class="bar">
+        <h2>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>
+          Recent decisions
+        </h2>
+        <span id="time">Current tab only</span>
+      </div>
+      <div id="ticks" aria-label="Last 24 decisions, newest on the right"></div>
+      <div class="bar legend">
+        <div><span>Pass</span><span>Hold</span><span>No sample</span></div>
+        <span>Newest →</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

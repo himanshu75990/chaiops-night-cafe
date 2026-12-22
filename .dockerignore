@@ -1,0 +1,10 @@
+# Only copy files required to run the server. Drills are never baked in.
+**
+!Dockerfile
+!app.py
+!pricing.py
+!web/
+!web/**
+!config/
+!config/price.json
+config/drill.*
