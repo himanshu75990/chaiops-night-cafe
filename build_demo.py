@@ -51,7 +51,8 @@ def write_site():
     html = html.replace("<!-- examples script -->", '<script src="samples.js" defer></script>')
     html = html.replace('href="/metrics"', f'href="{REPOSITORY}"')
     html = html.replace("Raw metrics", "Source code")
-    html = html.replace("Auto-check every 5s", "Replay this scenario")
+    html = html.replace('<!-- demo shortcut -->', '<a id="nextScenario" href="#drift">Try price drift →</a>')
+    html = html.replace('<!-- demo footer -->', (PAGES / "footer.html").read_text(encoding="utf-8"))
     html = html.replace("Request ID", "Scenario")
 
     css = (WEB / "style.css").read_text(encoding="utf-8")

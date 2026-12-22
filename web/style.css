@@ -108,6 +108,30 @@ pre {
 .hero.hold + .grid :is(#actual, #stamp) { color: #a93126; }
 .hero.pass + .grid :is(#actual, #stamp) { color: #096448; }
 
+/* Keep the bill and its request ID visible while investigating a hold. */
+#autoCheck {
+  padding: 10px 4px;
+  font-size: 14px;
+  color: #f0d9b4;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#autoCheck:hover { color: white; }
+.hint:not([hidden]) {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  margin-bottom: 18px;
+  padding: 16px 21px;
+  background: #252234;
+  border: 1px solid #554053;
+  border-radius: 16px;
+}
+.hint svg { flex: none; stroke: var(--gold); fill: none; stroke-width: 1.7; stroke-linecap: round; }
+.hint strong { color: var(--gold); font-size: 15px; }
+.hint p { margin-top: 3px; font-size: 14px; color: #e1e4f5; line-height: 1.55; }
+
 /* Last 24 browser checks. */
 .history { margin-bottom: 24px; padding: 17px 22px; }
 #ticks { display: flex; gap: 5px; margin: 14px 0 11px; }
@@ -176,4 +200,5 @@ pre {
   .check b { font-size: 11px; padding: 5px 6px; }
   .check code { font-size: 12px; }
   .controls { flex-wrap: wrap; }
+  #autoCheck { font-size: 12px; }
 }

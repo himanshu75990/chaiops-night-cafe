@@ -28,3 +28,14 @@
 @media (max-width: 360px) {
   .examples nav a { padding: 7px 5px; font-size: 12px; }
 }
+
+#autoCheck { display: none; }
+#nextScenario { min-height: 42px; color: var(--gold); }
+#nextScenario:hover, .signature a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.signature { margin: 0 5px 24px; }
+.signature a { font-size: 13px; color: var(--muted); }
+.examples nav a { min-height: 42px; }
+@media (max-width: 380px) {
+  #nextScenario { font-size: 12px; }
+  .signature a { font-size: 12px; }
+}

@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d1120">
+  <meta name="description" content="Check a two-cup chai bill, investigate a price mismatch and see why a healthy API can still give the wrong answer.">
   <title>ChaiOps | Night Café release gate</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
@@ -31,18 +32,19 @@
 
   <main class="wrap">
     <!-- scenario bar -->
-    <section id="result" class="hero" aria-live="polite">
+    <section id="result" class="hero" aria-labelledby="title">
       <img class="street" src="night-cafe.svg" alt="">
       <div class="decision">
         <div class="eyebrow"><b id="verdict">Checking</b> Pricing API <span>/</span> Release gate</div>
         <h1 id="title">Checking service…</h1>
-        <p id="reason">Waiting for the café to respond.</p>
+        <p id="reason" role="status" aria-atomic="true">Waiting for the café to respond.</p>
         <div class="controls">
           <button id="refresh" type="button">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v6h-6M20 11a8 8 0 1 0-2 7"/></svg>
             Run check
           </button>
-          <span>Auto-check every 5s</span>
+          <button type="button" id="autoCheck">Pause 5s checks</button>
+          <!-- demo shortcut -->
         </div>
       </div>
     </section>
@@ -86,6 +88,13 @@
       </section>
     </div>
 
+    <aside id="hint" class="hint" hidden>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22">
+        <path d="M8 16c0-3-3-4-3-8a7 7 0 0 1 14 0c0 4-3 5-3 8ZM9 19h6m-5 3h4"/>
+      </svg>
+      <div><strong>What to check next</strong><p id="advice"></p></div>
+    </aside>
+
     <section class="card history">
       <div class="bar">
         <h2>
@@ -94,12 +103,13 @@
         </h2>
         <span id="time">Current tab only</span>
       </div>
-      <div id="ticks" aria-label="Last 24 decisions, newest on the right"></div>
+      <div id="ticks" role="img" aria-label="No checks yet"></div>
       <div class="bar legend">
-        <div><span>Pass</span><span>Hold</span><span>No sample</span></div>
+        <div><span id="passCount">Pass 0</span><span id="holdCount">Hold 0</span><span>Empty</span></div>
         <span>Newest →</span>
       </div>
     </section>
+    <!-- demo footer -->
   </main>
 </body>
 </html>
